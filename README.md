@@ -1,4 +1,4 @@
-# Tanisa Semantic Search
+# Semantic Search
 
 An offline-first toolkit for indexing documents, finding relevant passages,
 and building retrieval-augmented question answering workflows. The project is
