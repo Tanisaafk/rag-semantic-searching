@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tanisa-semantic-search"
+version = "0.1.0"
+description = "Offline-first semantic search and retrieval-augmented question answering."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Tanisa Naskar" }]
+keywords = ["rag", "semantic-search", "retrieval", "embeddings", "nlp"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "scikit-learn>=1.3",
+    "numpy>=1.24",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "pydantic>=2.5",
+]
+
+[project.optional-dependencies]
+# Neural embeddings + FAISS index. Entirely optional — the default path is
+# pure scikit-learn + numpy and needs none of these.
+neural = [
+    "sentence-transformers>=2.2",
+    "faiss-cpu>=1.7",
+]
+dev = [
+    "pytest>=7.4",
+    "httpx>=0.27",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+tanisa-search-eval = "ragkit.eval:main"
+
+[project.urls]
+Repository = "https://github.com/Tanisaafk/rag-semantic-searching"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]

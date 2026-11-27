@@ -1,0 +1,22 @@
+# Keep the build context small and reproducible.
+.git/
+.github/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.env
+*.local
+.DS_Store
+.idea/
+.vscode/
+tests/
